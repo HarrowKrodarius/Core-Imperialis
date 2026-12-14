@@ -112,6 +112,18 @@
         <member name="M:Core_Imp.Building_Cogitator.GetDirectlyHeldThings">
             <inheritdoc />
         </member>
+        <member name="M:Core_Imp.Building_Cogitator.IsResearchDisabled(Verse.ResearchProjectDef)">
+            <summary>
+            Determines whether a research project is deliberately disabled
+            by a configurable patch or a missing module.
+            </summary>
+            <param name="research">
+            The research project to inspect.
+            </param>
+            <returns>
+            Whether the project is blocked by a research placeholder.
+            </returns>
+        </member>
         <member name="M:Core_Imp.Building_Cogitator.CanStartStudy(Verse.ResearchProjectDef)">
             <summary>
             Determines whether the specified research project can be
