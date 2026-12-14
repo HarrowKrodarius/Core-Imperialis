@@ -33,10 +33,10 @@
 
       <!-- GW_AM_TacticaImperium — add GeneSeeding prereq, remove Electronics -->
       
-		<li Class="PatchOperationFindMod">
-		  <mods>
-			<li>GrimWorld 40,000 - Hammer of the Imperium</li>
-		  </mods>
+		<li Class="GW_Frame.PatchOperation_FindModByPackageId">
+		  <packageIds>
+			<li>Grimworld.AstraMilitarum</li>
+		  </packageIds>
 		  <match Class="PatchOperationSequence">
 			<operations>
 			  <li Class="PatchOperationAdd" MayFail="true">

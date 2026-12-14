@@ -734,8 +734,8 @@
         <value><label>Imperium blast doors</label></value>
       </li>
       <!-- GW_BlastDoors → replace autodoor prereq with SecurityDoor if Anomaly present -->
-      <li Class="PatchOperationFindMod" MayFail="true">
-        <mods><li>Ludeon.RimWorld.Anomaly</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+        <packageIds><li>Ludeon.RimWorld.Anomaly</li></packageIds>
         <match Class="PatchOperationReplace" MayFail="true">
           <xpath>Defs/ResearchProjectDef[defName="GW_BlastDoors"]/prerequisites/li[.="Autodoor"]</xpath>
           <value><li>SecurityDoor</li></value>
@@ -760,8 +760,8 @@
 
 
       <!-- Hide AdvancedBolters and PlasmaWeapons when Angels of Death is not present -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>Grimworld 40,000 - Angels of Death</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>HappyPurging.AgeofDarkness</li></packageIds>
         <nomatch Class="PatchOperationSequence">
           <operations>
             <li Class="PatchOperationAdd" MayFail="true">

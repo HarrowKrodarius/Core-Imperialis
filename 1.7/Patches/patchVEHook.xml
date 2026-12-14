@@ -14,8 +14,8 @@
     <operations>
 
       <!-- ==================== Hammer of the Imperium ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Hammer of the Imperium</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.AstraMilitarum</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -100,8 +100,8 @@
       </li>
 
       <!-- ==================== Regiments of Renown ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Regiments of Renown</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.RegimentsOfRenown</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -166,8 +166,8 @@
       </li>
 	  
       <!-- ==================== Dead Men of Krieg ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Dead Men</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.DeadMen</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 

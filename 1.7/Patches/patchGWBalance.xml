@@ -67,8 +67,8 @@
 
 
       <!-- ==================== Core Imperialis ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Core Imperialis</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.Core</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -120,8 +120,8 @@
       </li>
 
       <!-- ==================== Aspectus Imperialis ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Aspectus Imperialis</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.AspectusImperialis</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -140,8 +140,8 @@
       </li>
 
       <!-- ==================== Hammer of the Imperium ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Hammer of the Imperium</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.AstraMilitarum</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -582,8 +582,8 @@
             </li>
 
             <!-- ===== Castellan armor + helmet — also require GW_TotE_Castellan if TotE loaded ===== -->
-            <li Class="PatchOperationFindMod" MayFail="true">
-              <mods><li>GrimWorld 40,000 - Talons of the Emperor</li></mods>
+            <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+              <packageIds><li>grimworld.talonOfTheEmperor</li></packageIds>
               <match Class="PatchOperationSequence">
                 <operations>
                   <!-- Castellan gear RecipeDefs (primary category + secondary unlock gates) -->
@@ -724,8 +724,8 @@
       </li>
 
       <!-- ==================== Regiments of Renown ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Regiments of Renown</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.RegimentsOfRenown</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -919,8 +919,8 @@
               <value><researchPrerequisites><li>FlakArmor</li></researchPrerequisites></value>
             </li>
             <!-- Elysian jetpack → GW_SM_Jump_Packs if AoD present, else JumpPack -->
-            <li Class="PatchOperationFindMod" MayFail="true">
-              <mods><li>Grimworld 40,000 - Angels of Death</li></mods>
+            <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+              <packageIds><li>HappyPurging.AgeofDarkness</li></packageIds>
               <match Class="PatchOperationAdd" MayFail="true">
                 <xpath>Defs/ThingDef[defName="GW_HOI_ROR_Elysian_Jetpack"]</xpath>
                 <value><researchPrerequisites><li>GW_SM_Jump_Packs</li></researchPrerequisites></value>
@@ -937,8 +937,8 @@
       </li>
 
       <!-- ==================== Dead Men of Krieg ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Dead Men</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>Grimworld.DeadMen</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -999,8 +999,8 @@
       </li>
 
       <!-- ==================== Talons of the Emperor ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>GrimWorld 40,000 - Talons of the Emperor</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>grimworld.talonOfTheEmperor</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -1205,8 +1205,8 @@
             </li>
 
             <!-- ===== Venatari jump pack → GW_SM_Jump_Packs if AoD present, else JumpPack + label fix ===== -->
-            <li Class="PatchOperationFindMod" MayFail="true">
-              <mods><li>Grimworld 40,000 - Angels of Death</li></mods>
+            <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+              <packageIds><li>HappyPurging.AgeofDarkness</li></packageIds>
               <match Class="PatchOperationAdd" MayFail="true">
                 <xpath>Defs/ThingDef[defName="GW_TotE_VenatariBackpack"]</xpath>
                 <value><researchPrerequisites><li>GW_SM_Jump_Packs</li></researchPrerequisites></value>
@@ -1250,8 +1250,8 @@
       </li>
 
       <!-- ==================== Angels of Death ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>Grimworld 40,000 - Angels of Death</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>HappyPurging.AgeofDarkness</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -1437,8 +1437,8 @@
 
 
       <!-- ==================== Scattered Sons ==================== -->
-      <li Class="PatchOperationFindMod">
-        <mods><li>Grimworld 40,000 - Scattered Sons</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId">
+        <packageIds><li>grimworld.scatteredsons</li></packageIds>
         <match Class="PatchOperationSequence">
           <operations>
 
@@ -1571,19 +1571,19 @@
 	  <!-- ========================== From patchGWResearch ============================== -->
       <!-- ==================== Masters of Mankind + Angels of Death ==================== -->
       <!-- Conditional: Salamander prereq for Vulkan's Autoforge only when both active -->
-      <li Class="PatchOperationFindMod" Logic="All">
-        <mods>
-          <li>GrimWorld 40,000 - Masters of Mankind</li>
-          <li>Grimworld 40,000 - Angels of Death</li>
-        </mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId" Logic="All">
+        <packageIds>
+          <li>grimworld.HighestRulers</li>
+          <li>HappyPurging.AgeofDarkness</li>
+        </packageIds>
         <match Class="PatchOperationAdd">
           <xpath>Defs/ResearchProjectDef[defName="GW_Rulers_MasterForge"]/prerequisites</xpath>
           <value><li MayRequire="happypurging.ageofdarkness">GW_SM_Salamander</li></value>
         </match>
       </li>
       <!-- Disco prereq for Vulkan's Autoforge whenever Masters of Mankind is active -->
-      <li Class="PatchOperationFindMod" MayFail="true">
-        <mods><li>GrimWorld 40,000 - Masters of Mankind</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+        <packageIds><li>grimworld.HighestRulers</li></packageIds>
         <match Class="PatchOperationAdd" MayFail="true">
           <xpath>Defs/ResearchProjectDef[defName="GW_Rulers_MasterForge"]/prerequisites</xpath>
           <value><li>MPI_GW_AerythmeticaDiscontinuity</li></value>
@@ -1847,8 +1847,8 @@
       </li>
 
       <!-- GW_SM_Jump_Packs → add vanilla JumpPack as prerequisite (AoD) -->
-      <li Class="PatchOperationFindMod" MayFail="true">
-        <mods><li>Grimworld 40,000 - Angels of Death</li></mods>
+      <li Class="GW_Frame.PatchOperation_FindModByPackageId" MayFail="true">
+        <packageIds><li>HappyPurging.AgeofDarkness</li></packageIds>
         <match Class="PatchOperationAdd" MayFail="true">
           <xpath>Defs/ResearchProjectDef[defName="GW_SM_Jump_Packs"]/prerequisites</xpath>
           <value><li>JumpPack</li></value>
