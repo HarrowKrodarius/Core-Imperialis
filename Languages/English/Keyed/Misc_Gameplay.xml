@@ -11,6 +11,7 @@
 	<GW_Projects>Projects:</GW_Projects>
 	<GW_DiscoveredResearchDetails>Discovered research details:</GW_DiscoveredResearchDetails>
 	<GW_StartStudy>Study research</GW_StartStudy>
-	<GW_StudyCompleteMessage>{0} has studied long lost fragments of Imperial technology and found they contain the blueprints for {1}.\n\nYour colony can now attempt to decode these blueprints to gain what was lost.\n\n\n\n\nThe research project {1} is now available to reserach at a research bench (provided all other pre-requisites have been met).</GW_StudyCompleteMessage>
+	<GW_StudyCompleteMessage>{0} has studied long-lost fragments of Imperial technology and found they contain the blueprints for {1}.\n\nYour colony can now attempt to decode these blueprints to gain what was lost.\n\nThe research project {1} is now available to research at a research bench (provided all other prerequisites have been met).</GW_StudyCompleteMessage>
+	<GW_UnknownResearcher>An unknown researcher</GW_UnknownResearcher>
 	<GW_NewResearchDiscovered>New research discovered</GW_NewResearchDiscovered>
 </LanguageData>

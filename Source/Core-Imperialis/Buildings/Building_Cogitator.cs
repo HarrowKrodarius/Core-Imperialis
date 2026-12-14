@@ -106,7 +106,15 @@ namespace Core_Imp
                     thing.Destroy();
                 }
             }
-            Find.LetterStack.ReceiveLetter("GW_NewResearchDiscovered".Translate(), "GW_StudyCompleteMessage".Translate(pawn?.Name, project.LabelCap), LetterDefOf.PositiveEvent);
+            // Developer-mode completion may not provide a researching pawn.
+            string researcherName = pawn?.Name?.ToString() ?? "GW_UnknownResearcher".Translate().ToString();
+
+            Find.LetterStack.ReceiveLetter(
+                "GW_NewResearchDiscovered".Translate(),
+                "GW_StudyCompleteMessage".Translate(
+                    researcherName,
+                    project.LabelCap),
+                LetterDefOf.PositiveEvent);
             Reset();
         }
 
@@ -242,10 +250,11 @@ namespace Core_Imp
             }
         }
 
-        public override void Tick()
+        /// <inheritdoc />
+        protected override void Tick()
         {
             base.Tick();
-            innerContainer.ThingOwnerTick();
+            innerContainer.DoTick();
             if (this.IsHashIntervalTick(250))
             {
                 bool flag = lastWorkedTick + 250 + 2 >= Find.TickManager.TicksGame;

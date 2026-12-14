@@ -1,0 +1,30 @@
+<Project>
+    <!-- Shared configuration for Core Imperialis source projects. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Deterministic>true</Deterministic>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+        <DebugType>embedded</DebugType>
+
+        <!-- Local RimWorld installation. -->
+        <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildThisFileDirectory)../../..</RimWorldPath>
+
+        <!-- External Harmony dependency. -->
+        <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldPath)/../../workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HarmonyPath>
+
+        <!-- Compiled GrimWorld Framework dependency. -->
+        <GrimWorldFrameworkPath Condition="'$(GrimWorldFrameworkPath)' == ''">$(MSBuildThisFileDirectory)../../GrimWorld-Framework/1.7/Assemblies</GrimWorldFrameworkPath>
+
+        <!-- Active RimWorld 1.7 distribution directory. -->
+        <OutputPath>$(MSBuildThisFileDirectory)../1.7/Assemblies/</OutputPath>
+    </PropertyGroup>
+
+    <!-- Release builds use optimized compilation. -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+</Project>

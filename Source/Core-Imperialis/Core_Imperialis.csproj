@@ -1,25 +1,43 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
-    <RootNamespace>Core_Imp</RootNamespace>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="copy /Y &quot;$(TargetDir)$(ProjectName).dll&quot; &quot;$(SolutionDir)..\..\1.5\Assemblies\$(ProjectName).dll&quot;"/>
-  </Target>
-  <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.5.4066"/>
-    <PackageReference Include="Lib.Harmony" Version="2.2.2" ExcludeAssets="runtime"/>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="GrimWorld_Framework">
-      <HintPath>..\..\..\GrimWorld-Framework\1.5\Assemblies\GrimWorld_Framework.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
+
+    <!-- Project identity. -->
+    <PropertyGroup>
+        <RootNamespace>Core_Imp</RootNamespace>
+        <AssemblyName>Core_Imperialis</AssemblyName>
+    </PropertyGroup>
+
+    <!-- RimWorld 1.7 game assemblies. -->
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorldPath)/Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorldPath)/UnityStubs.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="Waylith">
+            <HintPath>$(RimWorldPath)/Waylith.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!-- External Harmony dependency. -->
+    <ItemGroup>
+        <Reference Include="0Harmony">
+            <HintPath>$(HarmonyPath)</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!-- GrimWorld Framework dependency. -->
+    <ItemGroup>
+        <Reference Include="GrimWorld_Framework">
+            <HintPath>$(GrimWorldFrameworkPath)/GrimWorld_Framework.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
 </Project>

@@ -31,7 +31,7 @@ namespace Core_Imp
                 float workAmount = pawn.GetStatValue(StatDefOf.ResearchSpeed) * Cogitator.GetStatValue(StatDefOf.ResearchSpeedFactor);
                 Cogitator.DoWork(workAmount);
                 pawn.skills.Learn(SkillDefOf.Intellectual, 0.1f);
-                pawn.GainComfortFromCellIfPossible(chairsOnly: true);
+                pawn.GainComfortFromCellIfPossible(1, chairsOnly: true);
                 if (Cogitator.ProgressPercent >= 1f)
                 {
                     Cogitator.Finish(pawn);
