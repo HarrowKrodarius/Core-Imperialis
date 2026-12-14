@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Mine-Extensions/1.0.0": {
+        "runtime": {
+          "Mine-Extensions.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Mine-Extensions/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

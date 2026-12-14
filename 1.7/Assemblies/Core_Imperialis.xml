@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Core_Imperialis</name>
+    </assembly>
+    <members>
+        <member name="M:Core_Imp.Building_Cogitator.Tick">
+            <inheritdoc />
+        </member>
+        <member name="T:Core_Imp.Core_Imperialis">
+            <summary>
+            Initializes the Core Imperialis module and registers
+            its assembly-specific Harmony patches.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Core_Imperialis.ModName">
+            <summary>
+            The unique Harmony identifier used by Core Imperialis.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Core_Imperialis.#ctor(Verse.ModContentPack)">
+            <summary>
+            Initializes the Core Imperialis module.
+            </summary>
+            <param name="content">
+            The content pack associated with Core Imperialis.
+            </param>
+        </member>
+    </members>
+</doc>

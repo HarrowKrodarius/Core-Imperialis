@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Mine-Extensions</name>
+    </assembly>
+    <members>
+        <member name="T:mine_extensions.Building_TrapMassExplosive">
+            <summary>
+            An explosive trap that requires a pawn to meet a minimum combined
+            body, equipment, and inventory mass before it can activate.
+            </summary>
+        </member>
+        <member name="F:mine_extensions.Building_TrapMassExplosive.reqMass">
+            <summary>
+            The minimum combined pawn mass required to trigger the trap.
+            </summary>
+        </member>
+        <member name="M:mine_extensions.Building_TrapMassExplosive.SpringSub(Verse.Pawn)">
+            <inheritdoc />
+        </member>
+        <member name="M:mine_extensions.Building_TrapMassExplosive.SpringChance(Verse.Pawn)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
