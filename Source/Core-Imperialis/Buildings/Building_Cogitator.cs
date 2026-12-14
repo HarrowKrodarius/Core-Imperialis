@@ -84,7 +84,7 @@ namespace Core_Imp
         {
             get
             {
-                if (!Spawned || !Working || project == null)
+                if (!Spawned || !Working || !HasValidStudy())
                 {
                     return false;
                 }
@@ -287,6 +287,33 @@ namespace Core_Imp
         #region Study Validation
 
         /// <summary>
+        /// Determines whether a research project is deliberately disabled
+        /// by a configurable patch or a missing module.
+        /// </summary>
+        /// <param name="research">
+        /// The research project to inspect.
+        /// </param>
+        /// <returns>
+        /// Whether the project is blocked by a research placeholder.
+        /// </returns>
+        private static bool IsResearchDisabled(
+            ResearchProjectDef research)
+        {
+            string requiredBuilding =
+                research?.requiredResearchBuilding?.defName;
+
+            if (string.IsNullOrEmpty(requiredBuilding))
+            {
+                return false;
+            }
+
+            return requiredBuilding == "MPI_PatchDisabled" ||
+                   requiredBuilding.StartsWith(
+                       "MPI_ModMissing_",
+                       System.StringComparison.Ordinal);
+        }
+
+        /// <summary>
         /// Determines whether the specified research project can be
         /// studied at this Cogitator.
         /// </summary>
@@ -300,6 +327,7 @@ namespace Core_Imp
         {
             if (research == null ||
                 research.IsFinished ||
+                IsResearchDisabled(research) ||
                 Working ||
                 !Spawned ||
                 !PowerOn)
@@ -362,6 +390,7 @@ namespace Core_Imp
         private bool HasValidStudy()
         {
             return project != null &&
+                   !IsResearchDisabled(project) &&
                    project.HasModExtension<
                        DefModExtension_ExtraPrerequisiteActions>() &&
                    totalWorkRequired > 0f &&
