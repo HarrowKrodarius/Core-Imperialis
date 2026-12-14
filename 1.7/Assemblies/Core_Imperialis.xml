@@ -4,8 +4,564 @@
         <name>Core_Imperialis</name>
     </assembly>
     <members>
+        <member name="T:Core_Imp.Building_Cogitator">
+            <summary>
+            An Imperial research facility that studies STC fragments to
+            unlock additional research prerequisites.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.WorkPerStudyObject">
+            <summary>
+            The amount of research work required per study object.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.PowerUpdateInterval">
+            <summary>
+            The interval between power consumption updates.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.StudyValidationInterval">
+            <summary>
+            The interval between study state validation checks.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.DefaultLastWorkedTick">
+            <summary>
+            The default tick value when no research work has occurred.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.innerContainer">
+            <summary>
+            Stores items delivered to the Cogitator for study.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Building_Cogitator.studyRequirements">
+            <summary>
+            The item requirements of the currently selected study.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.CanBeWorkedOnNow">
+            <summary>
+            Gets whether the Cogitator can currently perform research.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.NeedsItems">
+            <summary>
+            Gets whether additional study objects must be delivered.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.PowerOn">
+            <summary>
+            Gets whether the Cogitator currently has power.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.ProgressPercent">
+            <summary>
+            Gets the normalized progress of the current study.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.ResearchName">
+            <summary>
+            Gets the display name of the selected research project.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.Working">
+            <summary>
+            Gets whether a study is currently active.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.CurrentProject">
+            <summary>
+            Gets the currently selected research project.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.StudyAlreadyCompleted">
+            <summary>
+            Gets whether the selected study has already been completed
+            elsewhere or the research project itself is finished.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.StudyManager">
+            <summary>
+            Gets the Framework component responsible for tracking
+            completed research study requirements.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.Building_Cogitator.PowerTraderComp">
+            <summary>
+            Gets the cached power component.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.PostPostMake">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.SpawnSetup(Verse.Map,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.ExposeData">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.EnsureInitialized">
+            <summary>
+            Ensures the internal container and requirement list exist.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.GetChildHolders(System.Collections.Generic.List{Verse.IThingHolder})">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.GetDirectlyHeldThings">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.CanStartStudy(Verse.ResearchProjectDef)">
+            <summary>
+            Determines whether the specified research project can be
+            studied at this Cogitator.
+            </summary>
+            <param name="research">
+            The research project to validate.
+            </param>
+            <returns>
+            Whether the study can be started.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.HasValidStudy">
+            <summary>
+            Determines whether the active study still has a valid
+            project and item requirement configuration.
+            </summary>
+            <returns>
+            Whether the current study is valid.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.CombinedRequirements">
+            <summary>
+            Gets the combined study requirements, grouped by item type.
+            </summary>
+            <returns>
+            The total required quantity for each study object.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.StoredStudyObjectCount(Verse.ThingDef)">
+            <summary>
+            Gets the total stored quantity of a particular study object.
+            </summary>
+            <param name="studyObject">
+            The item definition to count.
+            </param>
+            <returns>
+            The combined quantity across all stored stacks.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.StudyRequirementsNotMet">
+            <summary>
+            Gets the remaining item requirements for the active study.
+            </summary>
+            <returns>
+            Each missing study object and its remaining quantity.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.ConsumeRequiredStudyObjects">
+            <summary>
+            Consumes the exact quantities required to complete the study.
+            </summary>
+            <returns>
+            Whether all required study objects were consumed.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.Start(Verse.ResearchProjectDef)">
+            <summary>
+            Starts studying the specified research project.
+            </summary>
+            <param name="research">
+            The research project to study.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.DoWork(System.Single)">
+            <summary>
+            Adds research work to the current study.
+            </summary>
+            <param name="workAmount">
+            The amount of work performed during the current tick.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.Finish(Verse.Pawn,System.Boolean)">
+            <summary>
+            Completes the study and unlocks its additional research
+            prerequisites in the GrimWorld Framework.
+            </summary>
+            <param name="pawn">
+            The pawn responsible for completing the study.
+            </param>
+            <param name="debugFinish">
+            Whether developer-mode completion should bypass normal
+            item and work requirements.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.Reset">
+            <summary>
+            Cancels the current study and returns its stored items.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.ReturnStoredItems">
+            <summary>
+            Attempts to return stored items to the surrounding map.
+            Items remain in the container if placement is unavailable.
+            </summary>
+        </member>
         <member name="M:Core_Imp.Building_Cogitator.Tick">
             <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.UpdatePowerConsumption">
+            <summary>
+            Updates power consumption according to recent study activity.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.Destroy(Verse.DestroyMode)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.GetGizmos">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Building_Cogitator.GetInspectString">
+            <inheritdoc />
+        </member>
+        <member name="T:Core_Imp.Dialogs.Dialog_StudySTCFragments">
+            <summary>
+            Provides an interface for selecting STC research projects
+            and inspecting the technologies they unlock.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.HeaderHeight">
+            <summary>
+            The height reserved for the dialog header.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.ButSize">
+            <summary>
+            The dimensions of the dialog's action buttons.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.MenuSectionBGBorderColor">
+            <summary>
+            The border color used by the dialog's menu sections.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.MissingPrerequisiteColor">
+            <summary>
+            The color used to identify incomplete prerequisites.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.NoMatchTintColor">
+            <summary>
+            The background tint used for unmatched search results.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.Header">
+            <summary>
+            The translated title displayed at the top of the dialog.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.quickSearchWidget">
+            <summary>
+            The inherited search infrastructure used to match
+            unlockable definitions.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.searchWidgetOffsetX">
+            <summary>
+            The horizontal offset reserved for the search widget.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.cogitator">
+            <summary>
+            The Cogitator associated with this dialog.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.cachedUnlockedDefsGroupedByPrerequisites">
+            <summary>
+            Cached unlockable definitions grouped by their additional
+            research prerequisites.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.rightScrollViewHeight">
+            <summary>
+            The calculated content height of the research details panel.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.scrollPosition">
+            <summary>
+            The scroll position of the available research projects.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.scrollPositionRight">
+            <summary>
+            The scroll position of the selected project's details.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.selectedProject">
+            <summary>
+            The currently selected research project.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.Dialogs.Dialog_StudySTCFragments.tmpSuffixesForUnlocked">
+            <summary>
+            Reusable storage for Ideology-related unlock labels.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.#ctor(Core_Imp.Building_Cogitator)">
+            <summary>
+            Creates a research selection dialog for the specified
+            Cogitator.
+            </summary>
+            <param name="cogitator">
+            The building that will perform the selected study.
+            </param>
+        </member>
+        <member name="P:Core_Imp.Dialogs.Dialog_StudySTCFragments.InitialSize">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DoWindowContents(UnityEngine.Rect)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DrawWindowHeader(UnityEngine.Rect,UnityEngine.Rect,UnityEngine.Rect)">
+            <summary>
+            Draws the window title, panel backgrounds and section
+            headings.
+            </summary>
+            <param name="rect">
+            The full window content area.
+            </param>
+            <param name="leftHalf">
+            The project selection panel.
+            </param>
+            <param name="rightHalf">
+            The research details panel.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DrawProjectList(UnityEngine.Rect,System.Collections.Generic.List{Verse.ResearchProjectDef})">
+            <summary>
+            Draws the scrollable list of available research projects.
+            </summary>
+            <param name="outRect">
+            The visible project list area.
+            </param>
+            <param name="visibleProjects">
+            The projects currently available for study.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DrawStudyRequirements(UnityEngine.Rect,System.Collections.Generic.List{GW_Frame.StudyRequirement})">
+            <summary>
+            Draws the required study objects and their quantities.
+            </summary>
+            <param name="backgroundRect">
+            The research project's display area.
+            </param>
+            <param name="requirements">
+            The study objects required by the project.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.CanAccept">
+            <summary>
+            Determines whether the selected project can currently
+            be studied.
+            </summary>
+            <returns>
+            Whether the selected study can be started.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DoBottomButtons(UnityEngine.Rect)">
+            <summary>
+            Draws the dialog's close and start study buttons.
+            </summary>
+            <param name="rect">
+            The area reserved for the action buttons.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.Accept">
+            <summary>
+            Accepts the currently selected research project.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.StartAssembly">
+            <summary>
+            Starts the selected STC study after validating its
+            availability.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DrawResearchDetails(UnityEngine.Rect)">
+            <summary>
+            Draws the scrollable details of the selected research
+            project.
+            </summary>
+            <param name="rightOutRect">
+            The visible research details area.
+            </param>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.DrawUnlockableHyperlinks(UnityEngine.Rect,Verse.ResearchProjectDef)">
+            <summary>
+            Draws hyperlinks to the definitions unlocked by a
+            research project.
+            </summary>
+            <param name="rect">
+            The area available for the unlockable definitions.
+            </param>
+            <param name="project">
+            The selected research project.
+            </param>
+            <returns>
+            The total height occupied by the rendered content.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.HeaderLabel(RimWorld.ResearchPrerequisitesUtility.UnlockedHeader)">
+            <summary>
+            Builds the display label for a group of research
+            prerequisites.
+            </summary>
+            <param name="headerProject">
+            The prerequisite group to display.
+            </param>
+            <returns>
+            A comma-separated list of research prerequisite labels.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.LabelSuffixForUnlocked(Verse.Def)">
+            <summary>
+            Builds an additional label identifying memes and
+            cultures associated with an unlocked definition.
+            </summary>
+            <param name="unlocked">
+            The unlocked definition to inspect.
+            </param>
+            <returns>
+            A formatted suffix, or null when no relevant
+            Ideology definitions are found.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.MatchesUnlockedDef(Verse.Def)">
+            <summary>
+            Determines whether an unlocked definition matches the
+            current search filter.
+            </summary>
+            <param name="unlocked">
+            The definition to inspect.
+            </param>
+            <returns>
+            Whether the definition matches the filter.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.NoMatchTint(UnityEngine.Color)">
+            <summary>
+            Applies the tint used for unmatched search results.
+            </summary>
+            <param name="color">
+            The original display color.
+            </param>
+            <returns>
+            The tinted display color.
+            </returns>
+        </member>
+        <member name="M:Core_Imp.Dialogs.Dialog_StudySTCFragments.UnlockedDefsGroupedByPrerequisites(Verse.ResearchProjectDef)">
+            <summary>
+            Retrieves the unlockable definitions associated with a
+            research project, grouped by additional prerequisites.
+            </summary>
+            <param name="project">
+            The research project to inspect.
+            </param>
+            <returns>
+            The cached groups of unlockable definitions.
+            </returns>
+        </member>
+        <member name="T:Core_Imp.JobDriver_StudySTCFragment">
+            <summary>
+            Performs STC fragment research at an operational Cogitator.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.JobDriver_StudySTCFragment.JobEndInterval">
+            <summary>
+            The original default duration of the study toil.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.JobDriver_StudySTCFragment.ExperiencePerTick">
+            <summary>
+            Intellectual skill experience awarded per research tick.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.JobDriver_StudySTCFragment.Cogitator">
+            <summary>
+            Gets the Cogitator assigned to the current research job.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.JobDriver_StudySTCFragment.TryMakePreToilReservations(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.JobDriver_StudySTCFragment.MakeNewToils">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.JobDriver_StudySTCFragment.PerformStudyTick">
+            <summary>
+            Performs one tick of research work and completes the
+            study when all requirements have been satisfied.
+            </summary>
+        </member>
+        <member name="T:Core_Imp.WorkGiver_StudySTCFragment">
+            <summary>
+            Assigns jobs for delivering STC fragments to a Cogitator
+            and performing the associated research study.
+            </summary>
+        </member>
+        <member name="P:Core_Imp.WorkGiver_StudySTCFragment.PotentialWorkThingRequest">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.WorkGiver_StudySTCFragment.CanUseCogitator(Verse.Pawn,Core_Imp.Building_Cogitator,System.Boolean)">
+            <summary>
+            Determines whether a Cogitator is eligible to receive work.
+            </summary>
+            <param name="pawn">The pawn requesting work.</param>
+            <param name="cogitator">The target Cogitator.</param>
+            <param name="forced">Whether the job is player-forced.</param>
+            <returns>Whether work may be assigned.</returns>
+        </member>
+        <member name="M:Core_Imp.WorkGiver_StudySTCFragment.HasJobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.WorkGiver_StudySTCFragment.JobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Core_Imp.WorkGiver_StudySTCFragment.FindFragment(Verse.Pawn,Verse.ThingDef)">
+            <summary>
+            Finds the closest reachable and reservable study object.
+            </summary>
+            <param name="pawn">
+            The pawn that will deliver the item.
+            </param>
+            <param name="defToFind">
+            The required study object definition.
+            </param>
+            <returns>
+            An available item stack, or null if none can be found.
+            </returns>
+        </member>
+        <member name="T:Core_Imp.CoreImperialisDefOf">
+            <summary>
+            Provides strongly typed references to Core Imperialis
+            definitions used by its gameplay systems.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.CoreImperialisDefOf.GW_StudySTCFragment">
+            <summary>
+            The job used to study STC fragments at a Cogitator.
+            </summary>
+        </member>
+        <member name="F:Core_Imp.CoreImperialisDefOf.GW_Cogitator">
+            <summary>
+            The Imperial Cogitator research building.
+            </summary>
+        </member>
+        <member name="M:Core_Imp.CoreImperialisDefOf.#cctor">
+            <summary>
+            Ensures the RimWorld definition references are initialized.
+            </summary>
         </member>
         <member name="T:Core_Imp.Core_Imperialis">
             <summary>
