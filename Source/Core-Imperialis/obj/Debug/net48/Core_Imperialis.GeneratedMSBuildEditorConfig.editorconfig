@@ -1,8 +1,0 @@
-is_global = true
-build_property.RootNamespace = Core_Imp
-build_property.ProjectDir = F:\SteamLibrary\steamapps\common\RimWorld\Mods\Core-Imperialis\Source\Core-Imperialis\
-build_property.EnableComHosting = 
-build_property.EnableGeneratedComInterfaceComImportInterop = 
-build_property.CsWinRTUseWindowsUIXamlProjections = false
-build_property.EffectiveAnalysisLevelStyle = 
-build_property.EnableCodeStyleSeverity = 
