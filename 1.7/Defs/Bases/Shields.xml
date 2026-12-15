@@ -56,11 +56,6 @@
         </modExtensions>
     </ThingDef>
 
-    <ThingCategoryDef>
-        <defName>GW_Shield</defName>
-        <label>grimworld shields</label>
-        <parent>Apparel</parent>
-    </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>GW_CombatShield</defName>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!--
+        Framework owns the shared shield category.
+        Core places it under Apparel alongside its concrete shield content.
+        This structural patch is independent of optional Framework settings.
+    -->
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingCategoryDef[defName="GW_Shield"]/parent</xpath>
+        <value>
+            <parent>Apparel</parent>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingCategoryDef[defName="GW_Shield"]/label</xpath>
+        <value>
+            <label>grimworld shields</label>
+        </value>
+    </Operation>
+
+</Patch>
