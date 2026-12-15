@@ -1,2 +1,19 @@
-# Auto detect text files and perform LF normalization
+# GrimWorld Core Imperialis - Unofficial Continuation
+
+# Automatically detect text files.
 * text=auto
+
+# Maintain consistent source file line endings across platforms.
+# Embedded portable PDB document checksums depend on the exact
+# source file bytes used during deterministic compilation.
+#
+# Limit explicit LF enforcement to source and build configuration.
+# Do not renormalize historical releases or binary assets.
+
+Source/**/*.cs      text eol=lf
+Source/**/*.csproj  text eol=lf
+Source/**/*.props   text eol=lf
+Source/**/*.targets text eol=lf
+Source/**/*.sh      text eol=lf
+
+.gitattributes text eol=lf

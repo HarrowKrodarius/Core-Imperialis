@@ -1,30 +1,46 @@
 <Project>
+
     <!-- Shared configuration for Core Imperialis source projects. -->
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
+
+        <!-- Build consistency. -->
         <Deterministic>true</Deterministic>
+
+        <!-- Keep assembly versions independent of Git revisions. -->
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+        <!-- Keep embedded debugging information independent of
+             Git revisions and source file tracking status. -->
+        <EnableSourceLink>false</EnableSourceLink>
+        <EmbedUntrackedSources>false</EmbedUntrackedSources>
+
+        <!-- Generate XML documentation for public APIs. -->
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <NoWarn>$(NoWarn);1591</NoWarn>
+
+        <!-- Keep compilation output separate from distribution. -->
+        <OutputPath>$(MSBuildProjectDirectory)/bin/$(Configuration)/</OutputPath>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+        <!-- Embed debugging information without separate PDB files. -->
         <DebugType>embedded</DebugType>
 
-        <!-- Local RimWorld installation. -->
+        <!-- Resolve the local RimWorld installation. -->
         <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildThisFileDirectory)../../..</RimWorldPath>
 
-        <!-- External Harmony dependency. -->
+        <!-- Resolve Harmony from the Steam Workshop installation. -->
         <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldPath)/../../workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HarmonyPath>
 
-        <!-- Compiled GrimWorld Framework dependency. -->
+        <!-- Resolve the compiled GrimWorld Framework dependency. -->
         <GrimWorldFrameworkPath Condition="'$(GrimWorldFrameworkPath)' == ''">$(MSBuildThisFileDirectory)../../GrimWorld-Framework/1.7/Assemblies</GrimWorldFrameworkPath>
-
-        <!-- Active RimWorld 1.7 distribution directory. -->
-        <OutputPath>$(MSBuildThisFileDirectory)../1.7/Assemblies/</OutputPath>
     </PropertyGroup>
 
-    <!-- Release builds use optimized compilation. -->
+    <!-- Optimize release builds while retaining debugging information. -->
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
         <Optimize>true</Optimize>
     </PropertyGroup>
+
 </Project>
