@@ -9,93 +9,358 @@
 
 ## About
 
-Core Imperialis provides the shared Imperial content foundation of the GrimWorld 40,000 collection. It is an independently maintained unofficial continuation by Harrow Krodarius, preserving the original GrimWorld Team's work.
+Core Imperialis provides the shared Imperial content foundation of the GrimWorld 40,000 collection.
 
-The current development priority is restoring Core Imperialis for RimWorld 1.7, before migrating the other existing content modules. The initial collection-wide Steam Workshop release is Phase 02, following restoration and standardization of the existing collection excluding Undying Legions.
+This project is an independently maintained unofficial continuation by Harrow Krodarius, preserving and restoring the original GrimWorld Team's work for RimWorld 1.7.
+
+The current development priority is restoring, migrating and standardizing the existing GrimWorld collection.
+
+Core Imperialis is part of collection Phase 01. The initial collection-wide Steam Workshop release is planned for Phase 02, following restoration and acceptance of the existing content modules, excluding Undying Legions.
 
 ## Content
 
 Core provides shared Imperial infrastructure, resources, equipment and research, including:
 
-- Corpse starch, medkits and Imperial recreation furniture.
-- Shared ammunition and materials, including Adamantium, Auramite and Ceramite.
-- Traders that can include content from installed compatible modules.
-- Cogitator research and Indoctrination Chamber functionality.
-- Shared garage buildings, vehicle-related content and equipment definitions.
+- Corpse starch.
+- GrimWorld medkits.
+- Imperial recreation furniture.
+- Shared Imperial ammunition and equipment.
+- Adamantium, Auramite and Ceramite.
+- Traders that can include content from compatible installed modules.
+- Cogitator research and STC fragment progression.
+- Indoctrination Chamber functionality.
+- Shared garage buildings.
+- Optional vehicle-related content.
+- Shared gameplay definitions and resources used by dependent GrimWorld modules.
 
-Faction-specific content remains in its respective module. Reusable technical machinery belongs in Framework; shared Imperial gameplay and definitions belong here.
+Faction-specific content remains in its respective module.
 
-## Requirements and installation
+Reusable technical machinery belongs in GrimWorld Framework, while shared Imperial gameplay, definitions and resources belong in Core Imperialis.
+
+## Collection architecture
+
+GrimWorld is maintained as a modular collection.
+
+```text
+Harmony
+└── GrimWorld Framework
+    └── Core Imperialis
+        └── GrimWorld content modules
+```
+
+Core Imperialis additionally requires Vanilla Expanded Framework.
+
+GrimWorld Framework is independently loadable and must not require Core Imperialis.
+
+Every other GrimWorld content module is expected to explicitly require both GrimWorld Framework and Core Imperialis, with additional dependencies declared only where necessary.
+
+Optional integrations remain conditional.
+
+## Requirements
 
 | Dependency | Requirement |
 | --- | --- |
-| RimWorld 1.7 | Current target |
+| RimWorld 1.7 | Current supported development target |
 | [GrimWorld Framework continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) | Required |
 | [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) | Required by Framework |
 | [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Required by Core |
-| Vehicle Framework | Optional integration, conditionally loaded |
-| Combat Extended | Optional; compatibility primarily maintained by the Combat Extended team |
+| Vehicle Framework | Optional integration |
+| Combat Extended | Optional integration |
 
-Combat Extended supports RimWorld 1.7. Combat Extended compatibility for most existing GrimWorld modules is currently provided by patches maintained by the Combat Extended team. Core Imperialis aims to preserve compatibility with these existing patches. Native support may be introduced in the future and will remain optional. See the [collection-wide compatibility documentation](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/COMPATIBILITY.md) for supported modules and current limitations.
+Package ID: `Grimworld.Core`
 
-Package ID: `Grimworld.Core`. Framework retains `Grimworld.Framework`. Every other GrimWorld content module is expected to explicitly require both. Existing metadata is corrected during the individual migrations.
+GrimWorld Framework package ID: `Grimworld.Framework`
 
-Install compatible development revisions of Framework and Core in the RimWorld Mods directory. Load Harmony and the required frameworks before Core, then load compatible dependent modules after Core. Respect additional load-order constraints in About.xml. Do not enable original and continuation distributions with duplicate package IDs simultaneously. The current metadata still contains original Framework download links; update them to the continuation's release links during release preparation. No continuation Workshop ID has been assigned in this documentation.
+Original package IDs are preserved to maintain dependency relationships and reduce unnecessary compatibility changes.
 
-Back up saves before replacing mods or updating game versions. Historical version directories are retained; only 1.7 is the active migration target.
+## Installation
+
+Core Imperialis is currently distributed through its development repository.
+
+Install compatible development revisions of GrimWorld Framework and Core Imperialis in the RimWorld Mods directory.
+
+Load Harmony and the required frameworks before Core Imperialis. Dependent GrimWorld content modules must load after Core.
+
+Respect the additional dependency and load-order constraints declared in each module's `About.xml`.
+
+Do not enable the original and continuation distributions simultaneously when they share the same package ID.
+
+The active RimWorld 1.7 Framework dependency points to the unofficial continuation repository. Historical dependency metadata is retained for reference.
+
+No continuation Steam Workshop ID has been assigned.
+
+Back up your saves before replacing mods or updating game versions.
+
+## Combat Extended compatibility
+
+Combat Extended supports RimWorld 1.7.
+
+Compatibility for most existing GrimWorld modules is currently provided through patches maintained by the Combat Extended team.
+
+Core Imperialis aims to preserve compatibility with those existing integrations without unnecessarily duplicating or replacing upstream conversion patches.
+
+The existence of upstream support for an original GrimWorld module does not establish that every continuation revision has been independently tested or is free of compatibility issues.
+
+Known compatibility investigations include:
+
+- Vehicle turret ammunition conversion gaps in dependent modules.
+- Selected melee weapon conversion gaps.
+- Shared vehicle stormbolter conversion ownership.
+- Module-specific ammunition and projectile definitions.
+
+These issues will be reviewed within the appropriate consuming module migrations and upstream compatibility work.
+
+Native optional Combat Extended support may be introduced in the future where appropriate, while avoiding duplicate or conflicting patches.
+
+Combat Extended will remain optional.
+
+References:
+
+- [Combat Extended supported third-party mods](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/SupportedThirdPartyMods.md)
+- [GrimWorld collection compatibility documentation](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/COMPATIBILITY.md)
 
 ## RimWorld 1.7 migration
 
 ### Completed within tested scope
 
-- Migrated the available Core and Mine-Extensions source projects to .NET 10.
-- Corrected Cogitator ingredient aggregation and exact consumption, progress, power, research eligibility and state handling. Extended transaction and lifecycle paths remain to be tested.
-- Corrected conditional mod detection and research placeholders through shared Framework functionality. Current matching is OR-based; unsupported `Logic="All"` behavior has not been introduced.
-- Consolidated garage jobs, designations and shared definitions into Framework while retaining six Core garage building variants. Advanced garage testing passed 28/29 checks; save/load passed 20/20.
+- Migrated the maintained Core Imperialis and Mine-Extensions source projects to .NET 10.
+- Corrected Cogitator ingredient aggregation, exact consumption, progress, power handling, research eligibility and state management.
+- Corrected conditional mod detection and research placeholders through shared Framework functionality.
+- Consolidated garage jobs, designations and shared definitions into Framework while retaining six Core garage building variants.
 - Reviewed the third-party wall inheritance conflict without editing external mods.
-- Consolidated shared apparel and sound ownership; modernized folder-based audio definitions and removed duplicate chamber localization.
-- Restored Indoctrination Chamber behavior through Framework, retaining Core buildings, research and textures. Targeted in-game testing passed within scope.
+- Consolidated shared apparel and sound ownership.
+- Modernized folder-based audio definitions.
+- Removed duplicate Indoctrination Chamber localization.
+- Restored Indoctrination Chamber integration through Framework while retaining its Core buildings, research and textures.
 - Audited texture loading and removed redundant identical vehicle cabinet textures.
-- Reviewed CE patch ownership and compatibility gaps. CE conversion patches remain owned by the CE project; no blanket restoration of removed vanilla ammunition or local takeover of those patches.
+- Reviewed Combat Extended patch ownership and compatibility gaps.
+- Preserved original gameplay identifiers, namespaces, package IDs and serialized keys.
 
-The Framework migration also includes reconstructed WeaponSwitch and ShieldApparelFix, corrected equipment restrictions and parry, and a working native Waylith painter. ShieldApparel passed 22/22 manual gameplay checks; the accepted Framework build reproduced all 50 files in the current environment. These results do not establish full Core or collection compatibility.
+### Repository standardization
 
-### Outstanding release work
+- Standardized the maintained source project layout.
+- Flattened the Mine-Extensions source project structure.
+- Introduced shared deterministic MSBuild configuration.
+- Introduced a unified build and distribution script.
+- Removed obsolete tracked development artifacts.
+- Established explicit LF handling for maintained source and build files.
+- Consolidated shared localization, sounds and textures under `Common`.
+- Preserved external weapon animation configuration in `WeaponTweakData`.
+- Standardized active Framework dependency metadata.
+- Removed the original Workshop publication identifier from the active continuation.
+- Preserved historical version directories and conditional vehicle integration configuration.
 
-Essential Cogitator, Chamber and equipment serialization/lifecycle checks, release build and metadata standardization, dependency validation, final minimal startup/gameplay testing and contributor/redistribution review remain. See [ROADMAP.md](ROADMAP.md).
+The resource consolidation relocated ten existing files without changing their contents or filenames.
 
-Known full-mod startup findings include CE turret ammunition and melee conversion gaps in other consuming modules, an unresolved shared vehicle stormbolter CE conversion question, and unrelated or unattributed third-party and native warnings. The observed installed CE version is not evidence of official 1.7 support. The Hammer trench component issue belongs to its consuming module migration. Do not attribute all full-mod startup errors or native allocation warnings to Core, or claim all are independently established as preexisting.
+Two full build-only rebuilds of the standardized source produced six byte-identical candidate artifacts in the established development environment.
+
+Candidate assembly comparison and automated runtime acceptance have completed successfully within the defined validation scope.
+
+## Runtime validation
+
+Previously accepted Core and Framework testing includes:
+
+| Component | Accepted scope |
+| --- | --- |
+| Cogitator | Corrected implementation and targeted gameplay coverage |
+| Garage doors | Six variants, 28/29 advanced checks and 20/20 save/load checks |
+| Indoctrination Chamber | Initial, edge-case and regression testing within accepted scope |
+| WeaponSwitch | Standalone, non-CE, full-modlist and targeted equipment testing |
+| Equipment restrictions and parry | Targeted gameplay and Harmony registration checks |
+| ShieldApparel | 22/22 manual gameplay checks, including save/load |
+| Framework and Core startup | 35/35 automated checks against the previously accepted distribution |
+| Standardized Core distribution | 39/39 automated checks, including 20/20 in-game assertions |
+
+Framework additionally provides the restored native Waylith painter and multi-apparel painting functionality.
+
+These results apply to the distributions and scenarios that were actually tested.
+
+They do not establish complete compatibility with every external mod, historical save or optional integration.
+
+The standardized Core assembly candidate passed 39 of 39 automated runtime checks, including 20 of 20 in-game assertions, with zero detected error markers.
+
+## Known limitations and deferred investigations
+
+The following areas retain documented limitations or deferred validation:
+
+- Exceptional Cogitator transaction, hauling and lifecycle paths.
+- Garage passage and pathfinding with actual consuming vehicle modules.
+- Extended garage multi-map and exceptional rollback behavior.
+- Natural Indoctrination Chamber completion, transport cancellation and occupied destruction.
+- Optional WeaponSwitch ammunition retention, delayed switching and exceptional cache behavior.
+- Dedicated equipment/parry persistence and cooldown serialization.
+- Projectile reflection and exceptional secondary effects.
+- Module-specific Combat Extended compatibility gaps.
+- External weapon animation configuration ownership.
+- Historical version runtime compatibility.
+
+Deferred checks are not equivalent to passed tests.
+
+The standardized distribution preserves both managed assembly identities and dependency references. Decompiled IL is identical to the previously accepted distribution.
+
+All ten relocated resource files remain byte-identical. Direct playback of relocated weapon audio, the relocated Cogitator translations and Vanquisher ammunition textures with Vehicle Framework active were not individually exercised during the final startup test. These checks remain available for relevant consuming module validation.
+
+Previously accepted gameplay scenarios will not be repeated unless a relevant change or demonstrated regression requires them.
+
+Remaining legacy Framework modernization is scheduled after the initial collection-wide release unless a release-blocking defect is demonstrated.
 
 ## Repository structure
 
-Current LoadFolders.xml activates the repository root, `Common` and `1.7`, plus `1.7/Mods/Vehicles` only when Vehicle Framework is active. The historical 1.6 configuration is retained. The 1.7 assembly directory currently contains Core_Imperialis and Mine-Extensions, with XML documentation and dependency metadata (six files).
+```text
+Core-Imperialis/
+├── 1.5/
+├── 1.6/
+├── 1.7/
+│   ├── Assemblies/
+│   ├── Defs/
+│   ├── Mods/
+│   └── Patches/
+├── About/
+├── Common/
+│   ├── Languages/
+│   ├── Sounds/
+│   └── Textures/
+├── Source/
+│   ├── Core-Imperialis/
+│   ├── Mine-Extensions/
+│   ├── Directory.Build.props
+│   └── build.sh
+├── WeaponTweakData/
+├── LoadFolders.xml
+├── BUILDING.md
+├── NOTICE.md
+├── README.md
+└── ROADMAP.md
+```
 
-Standardize the structure and build configuration during Phase 01, using the [collection repository standard](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/ROADMAP.md#repository-and-file-structure-standard). Preserve historical load behavior, defNames, package IDs, serialized state and balance. Shared assets should not be relocated without verifying all affected load paths.
+The active RimWorld 1.7 configuration loads:
 
-See [BUILDING.md](BUILDING.md) for developer notes. The unified Core build entry point and final line-ending policy remain to be completed.
+- Repository root.
+- `Common`.
+- `1.7`.
+- `1.7/Mods/Vehicles`, when Vehicle Framework is active.
+
+The historical 1.6 load configuration is retained.
+
+Historical version directories remain preserved, but RimWorld 1.7 is the only active migration and supported development target.
+
+The original 1.5 archive configuration included `Common`. Historical runtime compatibility following resource consolidation has not been independently validated.
+
+The active assembly distribution contains:
+
+- `Core_Imperialis.dll`
+- `Mine-Extensions.dll`
+- Corresponding XML documentation files.
+- Corresponding dependency manifests.
+
+The expected distribution contains six files.
+
+## Building
+
+Core Imperialis uses a unified build entry point.
+
+From the repository root:
+
+```bash
+bash Source/build.sh
+```
+
+For a complete rebuild:
+
+```bash
+bash Source/build.sh --rebuild
+```
+
+To build without replacing active assemblies:
+
+```bash
+bash Source/build.sh --build-only
+```
+
+To verify an existing distribution:
+
+```bash
+bash Source/build.sh --verify
+```
+
+Close RimWorld and preserve the previously accepted distribution before replacing active assemblies.
+
+See [BUILDING.md](BUILDING.md) for requirements, supported options, dependency configuration and validation procedures.
+
+## Development workflow
+
+Development follows four stages:
+
+1. Investigation.
+2. Implementation.
+3. Build and validation.
+4. Commit and integration.
+
+Development tasks use independent step numbering:
+
+```text
+Module - Type: Task - Step XX: Action
+```
+
+Each distinct task starts at Step 01.
+
+Historical migration milestone numbers are retained for traceability, but continuous 29.x.x development numbering is no longer used.
+
+Development branches contain scoped changes. Accepted changes are integrated into the appropriate migration and staging branches.
+
+Stable `main` remains protected until release readiness and maintainer approval.
+
+Source, configuration and resource changes are committed separately from generated runtime distribution changes.
+
+See [ROADMAP.md](ROADMAP.md) for the current development scope.
 
 ## Development and release status
 
-Core is in active development, not a released Workshop continuation. The accepted source baseline before this documentation update is `5e341b381e0be400c74d3845fde97433079e1795` on `feature/rimworld-1.7-migration`. Framework's accepted baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d` on `staging`.
+Core Imperialis remains in active development.
 
-Functioning legacy Framework assemblies will be retained until after the initial collection release unless a release-blocking defect is demonstrated. No painter rewrite is planned. The broader roadmap is available in the [Framework roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/ROADMAP.md).
+The source layout, build system, resource organization and dependency metadata have been standardized.
+
+The standardized Core migration candidate has passed technical acceptance within the defined scope. Integration is tracked through the development and staging branch history.
+
+The initial public Workshop release will take place during collection Phase 02, following restoration of the remaining existing content modules within the approved release scope.
+
+Functioning legacy Framework systems will remain available until their scheduled modernization unless a demonstrated defect requires earlier work.
+
+The collection-wide development plan is available in the [Framework roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/ROADMAP.md).
+
+No release dates are guaranteed.
 
 ## Credits and licensing
 
-Full credit for the original Core Imperialis source, systems, artwork, definitions and assets belongs to the original GrimWorld Team and its respective contributors. Harrow Krodarius is responsible for this unofficial continuation's migration, compatibility corrections and maintenance. Individual component authorship and applicable redistribution permissions must be reviewed before publication; no unverified individual credits or module-wide license are asserted here. See [NOTICE.md](NOTICE.md).
+Full credit for the original Core Imperialis source, systems, artwork, definitions and assets belongs to the original GrimWorld Team and its respective contributors.
 
-This non-commercial community continuation is not affiliated with or endorsed by the original GrimWorld Team, Ludeon Studios or Games Workshop. Warhammer 40,000 intellectual property belongs to its respective rights holders.
+Harrow Krodarius is responsible for the unofficial continuation's migration, compatibility corrections, repository standardization and ongoing maintenance.
 
-AI-assisted tools, including ChatGPT, are used for debugging, implementation assistance, documentation and testing procedures. The maintainer reviews changes and remains responsible for development and release decisions. AI assistance does not alter original contributor attribution.
+Individual component authorship and applicable redistribution permissions must be reviewed before public distribution.
+
+No unverified individual credits, module-wide license or redistribution clearance are asserted.
+
+See [NOTICE.md](NOTICE.md) for attribution and licensing information.
+
+This non-commercial community continuation is not affiliated with, sponsored by or endorsed by the original GrimWorld Team, Ludeon Studios or Games Workshop.
+
+Warhammer 40,000 and associated intellectual property belong to their respective rights holders.
+
+AI-assisted tools, including ChatGPT, are used for debugging, implementation assistance, documentation and testing procedures.
+
+The maintainer reviews changes and remains responsible for development and release decisions. AI assistance does not alter original contributor attribution.
 
 ## Project links
 
-- [Original Core Imperialis](https://github.com/GrimWorld-40-000/Core-Imperialis)
+- [Original Core Imperialis repository](https://github.com/GrimWorld-40-000/Core-Imperialis)
 - [Unofficial Core Imperialis continuation](https://github.com/HarrowKrodarius/Core-Imperialis)
-- [Framework continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework)
-- [Core issue tracker](https://github.com/HarrowKrodarius/Core-Imperialis/issues)
+- [GrimWorld Framework continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework)
+- [Core Imperialis issue tracker](https://github.com/HarrowKrodarius/Core-Imperialis/issues)
 - [Collection module directory](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/MODULES.md)
 - [Collection compatibility list](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/COMPATIBILITY.md)
+- [Collection development roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/ROADMAP.md)
+
+---
 
 **Preserve. Restore. Modernize. Expand.**
 
