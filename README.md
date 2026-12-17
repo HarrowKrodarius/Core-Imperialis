@@ -1,5 +1,7 @@
 # GrimWorld 40,000 - Core Imperialis [Unofficial Continuation]
 
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 ![GrimWorld Core Imperialis - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
@@ -346,7 +348,7 @@ This non-commercial community continuation is not affiliated with, sponsored by 
 
 Warhammer 40,000 and associated intellectual property belong to their respective rights holders.
 
-AI-assisted tools, including ChatGPT, are used for debugging, implementation assistance, documentation and testing procedures.
+AI-assisted tools are used for debugging, implementation assistance, documentation and testing procedures.
 
 The maintainer reviews changes and remains responsible for development and release decisions. AI assistance does not alter original contributor attribution.
 

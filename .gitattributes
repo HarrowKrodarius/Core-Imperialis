@@ -7,7 +7,8 @@
 # Embedded portable PDB document checksums depend on the exact
 # source file bytes used during deterministic compilation.
 #
-# Limit explicit LF enforcement to source and build configuration.
+# Limit explicit LF enforcement to maintained source, build configuration
+# and root documentation.
 # Do not renormalize historical releases or binary assets.
 
 Source/**/*.cs      text eol=lf
@@ -16,4 +17,21 @@ Source/**/*.props   text eol=lf
 Source/**/*.targets text eol=lf
 Source/**/*.sh      text eol=lf
 
+# Maintained root documentation and Git policy files use UTF-8/LF.
 .gitattributes text eol=lf
+/README.md text eol=lf
+/ROADMAP.md text eol=lf
+/MODULES.md text eol=lf
+/COMPATIBILITY.md text eol=lf
+/NOTICE.md text eol=lf
+/CHANGELOG.md text eol=lf
+/LICENSE text eol=lf
+/.gitignore text eol=lf
+/BUILDING.md text eol=lf
+/ASSEMBLIES.md text eol=lf
+
+# Before editing maintained text outside the explicit rules above, inspect
+# committed blobs and effective attributes; establish narrowly scoped UTF-8/LF
+# rules for the affected maintained paths. Preserve existing historical and
+# binary bytes; do not normalize unrelated runtime or generated files.
+# Use explicit CRLF only for Windows scripts that require it.
