@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  [FSF] Complex Jobs (FrozenSnowFox.ComplexJobs) compatibility.
+  The Imperial furnace makes manufactured materials (rockcrete, plascrete,
+  ceramite), so it follows the vanilla refinery into FSFRefining ("Refine").
+  Repair table, vehicle bench, STC fragment study and garage doors keep their
+  work types: Complex Jobs leaves the vanilla/VE equivalents where they are.
+  Applies only when Complex Jobs is active.
+-->
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>[FSF] Complex Jobs</li>
+		</mods>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/WorkGiverDef[defName="GW_DoBillsFurnace"]/workType</xpath>
+			<value>
+				<workType>FSFRefining</workType>
+			</value>
+		</match>
+	</Operation>
+</Patch>
