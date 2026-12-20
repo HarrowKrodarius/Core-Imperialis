@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Combat Extended: GrimWorld ammunition at the imperium loading bench (GrimWorld Unofficial).
+
+	Combat Extended's GrimWorld Core patch adds the "imperium loading bench" (GWAmmoBench), but no
+	ammunition recipe uses it (its only recipe, grav cells, is switched off), so the bench is empty.
+	This gives Combat Extended's ammo injector a GrimWorld tag that points at the loading bench and
+	puts that tag on the Warhammer 40k ammunition only: bolts (.75, .50, .998), lasgun power packs,
+	plasma canisters, melta charges and 8.25mm autogun rounds. Generic calibres and promethium
+	stay off the bench. The existing benches (ammo bench, machining table, fabrication benches)
+	keep their recipes.
+
+	Loaded only with Combat Extended active (LoadFolders: IfModActive CETeam.CombatExtended).
+-->
+<Patch>
+
+	<!-- The injector reads benches per tag from AmmoInjectorOptions; a tag of our own avoids
+	     overwriting Combat Extended's CE_AmmoCrafting_40k list. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/CombatExtended.AmmoInjectorOptions[defName="ammoInjectorOptions"]/benchesByTag/CE_AmmoCrafting_GrimWorld</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/CombatExtended.AmmoInjectorOptions[defName="ammoInjectorOptions"]/benchesByTag</xpath>
+			<value>
+				<CE_AmmoCrafting_GrimWorld>
+					<li>GWAmmoBench</li>
+				</CE_AmmoCrafting_GrimWorld>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- .75 bolts -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="AmmoBolter75Base"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="AmmoBolter75Base"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- .50 bolts -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="AmmoBolter50Base"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="AmmoBolter50Base"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- .998 heavy bolter shells -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="AmmoBolter998Base"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="AmmoBolter998Base"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- lasgun power packs -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="LasgunPowerPackBase"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="LasgunPowerPackBase"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- plasma canisters -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="AmmoPlasmaCannonBase"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="AmmoPlasmaCannonBase"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- 8.25mm autogun rounds -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[@Name="825mmLongBase"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[@Name="825mmLongBase"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- melta charges -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Ammo_MeltaGun"]/tradeTags[li="CE_AmmoCrafting_GrimWorld"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Ammo_MeltaGun"]/tradeTags</xpath>
+			<value>
+				<li>CE_AmmoCrafting_GrimWorld</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+</Patch>
