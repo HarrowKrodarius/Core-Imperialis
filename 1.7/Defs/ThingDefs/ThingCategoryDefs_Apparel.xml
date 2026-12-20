@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 	Imperial apparel categories (GrimWorld Unofficial).
-	Every Imperial module files its apparel under GrimWorld > faction > type, so it no longer mixes
-	with vanilla and other mods in the apparel list. The GrimWorld root (GW_Apparel) lives in GrimWorld Framework.
+	Every Imperial module files its apparel under GrimWorld > faction > group, so it no longer mixes
+	with vanilla and other mods in the apparel list. Space Marines are grouped by armour mark,
+	the Astra Militarum by regiment, the other factions by type or not at all.
+	The GrimWorld root (GW_Apparel) lives in GrimWorld Framework.
 	A category with nothing in it is hidden in game, so a faction only shows when its module is loaded.
 -->
 <Defs>
@@ -14,18 +16,53 @@
 		<parent>GW_Apparel</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_Astartes_Armour</defName>
-		<label>armour</label>
+		<defName>GW_Apparel_Astartes_Scout</defName>
+		<label>Scout</label>
 		<parent>GW_Apparel_Astartes</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_Astartes_Headgear</defName>
-		<label>helmets and headgear</label>
+		<defName>GW_Apparel_Astartes_Reiver</defName>
+		<label>Reiver</label>
 		<parent>GW_Apparel_Astartes</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_Astartes_ShoulderPads</defName>
-		<label>shoulder pads</label>
+		<defName>GW_Apparel_Astartes_Phobos</defName>
+		<label>Phobos</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Maximus</defName>
+		<label>Maximus</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Corvus</defName>
+		<label>Corvus</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Aquila</defName>
+		<label>Aquila</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Tacticus</defName>
+		<label>Tacticus</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Gravis</defName>
+		<label>Gravis</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Terminator</defName>
+		<label>Terminator</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_ChapterGear</defName>
+		<label>chapter and champion gear</label>
 		<parent>GW_Apparel_Astartes</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
@@ -34,8 +71,8 @@
 		<parent>GW_Apparel_Astartes</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_Astartes_Backpacks</defName>
-		<label>backpacks and jump packs</label>
+		<defName>GW_Apparel_Astartes_LegionOfTheDamned</defName>
+		<label>Legion of the Damned</label>
 		<parent>GW_Apparel_Astartes</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
@@ -129,23 +166,78 @@
 		<parent>GW_Apparel</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_AstraMilitarum_Armour</defName>
-		<label>armour and coats</label>
+		<defName>GW_Apparel_AstraMilitarum_Cadian</defName>
+		<label>Cadian Shock Troops</label>
 		<parent>GW_Apparel_AstraMilitarum</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_AstraMilitarum_Headgear</defName>
-		<label>helmets and headgear</label>
+		<defName>GW_Apparel_AstraMilitarum_Krieg</defName>
+		<label>Death Korps of Krieg</label>
 		<parent>GW_Apparel_AstraMilitarum</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_AstraMilitarum_Backpacks</defName>
-		<label>backpacks and webbing</label>
+		<defName>GW_Apparel_AstraMilitarum_Catachan</defName>
+		<label>Catachan Jungle Fighters</label>
 		<parent>GW_Apparel_AstraMilitarum</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
-		<defName>GW_Apparel_AstraMilitarum_Other</defName>
-		<label>uniforms and gear</label>
+		<defName>GW_Apparel_AstraMilitarum_Valhallan</defName>
+		<label>Valhallan Ice Warriors</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Elysian</defName>
+		<label>Elysian Drop Troops</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Tanith</defName>
+		<label>Tanith First and Only</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_TempestusScions</defName>
+		<label>Tempestus Scions</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Tallarn</defName>
+		<label>Tallarn Desert Raiders</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_LuciferBlack</defName>
+		<label>Lucifer Blacks</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Vostroyan</defName>
+		<label>Vostroyan Firstborn</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_SteelLegion</defName>
+		<label>Armageddon Steel Legion</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Mordian</defName>
+		<label>Mordian Iron Guard</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Commissariat</defName>
+		<label>Commissariat</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Support</defName>
+		<label>priests, enginseers and psykers</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_General</defName>
+		<label>general equipment</label>
 		<parent>GW_Apparel_AstraMilitarum</parent>
 	</ThingCategoryDef>
 </Defs>
