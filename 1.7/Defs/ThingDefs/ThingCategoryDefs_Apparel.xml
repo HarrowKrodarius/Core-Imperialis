@@ -171,9 +171,49 @@
 		<parent>GW_Apparel_AstraMilitarum</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Cadian_Troopers</defName>
+		<label>shock troopers</label>
+		<parent>GW_Apparel_AstraMilitarum_Cadian</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Cadian_Kasrkin</defName>
+		<label>Kasrkin</label>
+		<parent>GW_Apparel_AstraMilitarum_Cadian</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Cadian_Officers</defName>
+		<label>officers</label>
+		<parent>GW_Apparel_AstraMilitarum_Cadian</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Cadian_Crew</defName>
+		<label>vehicle crew</label>
+		<parent>GW_Apparel_AstraMilitarum_Cadian</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
 		<defName>GW_Apparel_AstraMilitarum_Krieg</defName>
 		<label>Death Korps of Krieg</label>
 		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Krieg_Guardsmen</defName>
+		<label>guardsmen</label>
+		<parent>GW_Apparel_AstraMilitarum_Krieg</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Krieg_Grenadiers</defName>
+		<label>grenadiers</label>
+		<parent>GW_Apparel_AstraMilitarum_Krieg</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Krieg_Engineers</defName>
+		<label>combat engineers</label>
+		<parent>GW_Apparel_AstraMilitarum_Krieg</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Krieg_Officers</defName>
+		<label>officers</label>
+		<parent>GW_Apparel_AstraMilitarum_Krieg</parent>
 	</ThingCategoryDef>
 	<ThingCategoryDef>
 		<defName>GW_Apparel_AstraMilitarum_Catachan</defName>
