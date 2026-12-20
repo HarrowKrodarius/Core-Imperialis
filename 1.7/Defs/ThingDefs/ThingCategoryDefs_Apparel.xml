@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Imperial apparel categories (GrimWorld Unofficial).
+	Every Imperial module files its apparel under GrimWorld > faction > type, so it no longer mixes
+	with vanilla and other mods in the apparel list. The GrimWorld root (GW_Apparel) lives in GrimWorld Framework.
+	A category with nothing in it is hidden in game, so a faction only shows when its module is loaded.
+-->
+<Defs>
+
+	<!--===== Adeptus Astartes =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes</defName>
+		<label>Adeptus Astartes</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Armour</defName>
+		<label>armour</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Headgear</defName>
+		<label>helmets and headgear</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_ShoulderPads</defName>
+		<label>shoulder pads</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Shields</defName>
+		<label>shields</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Backpacks</defName>
+		<label>backpacks and jump packs</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Astartes_Other</defName>
+		<label>other gear</label>
+		<parent>GW_Apparel_Astartes</parent>
+	</ThingCategoryDef>
+
+	<!--===== Primarchs =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs</defName>
+		<label>Primarchs</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs_Armour</defName>
+		<label>armour</label>
+		<parent>GW_Apparel_Primarchs</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs_Headgear</defName>
+		<label>helmets and headgear</label>
+		<parent>GW_Apparel_Primarchs</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs_ShoulderPads</defName>
+		<label>shoulder pads</label>
+		<parent>GW_Apparel_Primarchs</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs_Shields</defName>
+		<label>shields</label>
+		<parent>GW_Apparel_Primarchs</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Primarchs_Backpacks</defName>
+		<label>backpacks and jump packs</label>
+		<parent>GW_Apparel_Primarchs</parent>
+	</ThingCategoryDef>
+
+	<!--===== Adeptus Custodes =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes</defName>
+		<label>Adeptus Custodes</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes_Armour</defName>
+		<label>armour</label>
+		<parent>GW_Apparel_Custodes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes_Headgear</defName>
+		<label>helmets and headgear</label>
+		<parent>GW_Apparel_Custodes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes_ShoulderPads</defName>
+		<label>shoulder pads</label>
+		<parent>GW_Apparel_Custodes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes_Shields</defName>
+		<label>shields</label>
+		<parent>GW_Apparel_Custodes</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_Custodes_Backpacks</defName>
+		<label>backpacks and jump packs</label>
+		<parent>GW_Apparel_Custodes</parent>
+	</ThingCategoryDef>
+
+	<!--===== Sisters of Silence =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_SistersOfSilence</defName>
+		<label>Sisters of Silence</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+
+	<!--===== Masters of Mankind =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_MastersOfMankind</defName>
+		<label>Masters of Mankind</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+
+	<!--===== Astra Militarum =====-->
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum</defName>
+		<label>Astra Militarum</label>
+		<parent>GW_Apparel</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Armour</defName>
+		<label>armour and coats</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Headgear</defName>
+		<label>helmets and headgear</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Backpacks</defName>
+		<label>backpacks and webbing</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+	<ThingCategoryDef>
+		<defName>GW_Apparel_AstraMilitarum_Other</defName>
+		<label>uniforms and gear</label>
+		<parent>GW_Apparel_AstraMilitarum</parent>
+	</ThingCategoryDef>
+</Defs>

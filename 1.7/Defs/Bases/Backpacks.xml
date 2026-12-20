@@ -8,8 +8,8 @@
 
     <ThingCategoryDef>
         <defName>GW_Backpacks</defName>
-        <label>grimworld backpacks</label>
-        <parent>Apparel</parent>
+        <label>all backpacks</label>
+        <parent>GW_Apparel</parent>
     </ThingCategoryDef>
 
     <ThingDef Abstract="true" Name="GW_BackpackBase" ParentName="ArmorMachineableBase">
