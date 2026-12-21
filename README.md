@@ -5,9 +5,11 @@ For the most up-to-date information regarding migration progress, planned featur
 ![GrimWorld Core Imperialis - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Status](https://img.shields.io/badge/Status-Active_Development-green)
 ![Continuation](https://img.shields.io/badge/Continuation-Unofficial-yellow)
+![License](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey)
 
 ## About
 
@@ -214,12 +216,18 @@ Core-Imperialis/
 ├── 1.6/
 ├── 1.7/
 │   ├── Assemblies/
-│   ├── Defs/
+│   ├── Defs/          # by definition type, e.g. ThingDefs_Buildings/Security
+│   ├── Dormant/       # retained, not loaded
 │   ├── Mods/
+│   │   ├── CombatExtended/
+│   │   ├── LWD/
+│   │   └── Vehicles/
 │   └── Patches/
 ├── About/
 ├── Common/
 │   ├── Languages/
+│   ├── Mods/
+│   │   └── Vehicles/  # vehicle textures and sounds
 │   ├── Sounds/
 │   └── Textures/
 ├── Source/
@@ -230,6 +238,7 @@ Core-Imperialis/
 ├── WeaponTweakData/
 ├── LoadFolders.xml
 ├── BUILDING.md
+├── LICENSE
 ├── NOTICE.md
 ├── README.md
 └── ROADMAP.md
@@ -240,7 +249,9 @@ The active RimWorld 1.7 configuration loads:
 - Repository root.
 - `Common`.
 - `1.7`.
-- `1.7/Mods/Vehicles`, when Vehicle Framework is active.
+- `Common/Mods/Vehicles` and `1.7/Mods/Vehicles`, when Vehicle Framework is active.
+- `1.7/Mods/CombatExtended`, when Combat Extended is active.
+- `1.7/Mods/LWD`, when Layered Wall Destruction is active.
 
 The historical 1.6 load configuration is retained.
 
@@ -340,9 +351,9 @@ Harrow Krodarius is responsible for the unofficial continuation's migration, com
 
 Individual component authorship and applicable redistribution permissions must be reviewed before public distribution.
 
-No unverified individual credits, module-wide license or redistribution clearance are asserted.
+The Original GrimWorld Team publishes its modules under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. Material covered by that license remains subject to its terms; continuation adaptations of that material use the same license to the extent that the maintainer holds the necessary rights. This does not establish blanket permission for third-party assets, historical assemblies or underlying intellectual property.
 
-See [NOTICE.md](NOTICE.md) for attribution and licensing information.
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
 This non-commercial community continuation is not affiliated with, sponsored by or endorsed by the original GrimWorld Team, Ludeon Studios or Games Workshop.
 

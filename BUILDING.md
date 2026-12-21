@@ -40,11 +40,13 @@ Core-Imperialis/
 ├── 1.7/
 │   ├── Assemblies/
 │   ├── Defs/
+│   ├── Dormant/
 │   ├── Mods/
 │   └── Patches/
 ├── About/
 ├── Common/
 │   ├── Languages/
+│   ├── Mods/
 │   ├── Sounds/
 │   └── Textures/
 ├── Source/
@@ -55,6 +57,7 @@ Core-Imperialis/
 ├── WeaponTweakData/
 ├── LoadFolders.xml
 ├── BUILDING.md
+├── LICENSE
 ├── NOTICE.md
 ├── README.md
 └── ROADMAP.md
