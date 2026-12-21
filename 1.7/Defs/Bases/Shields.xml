@@ -33,7 +33,6 @@
             </bodyPartGroups>
             <layers>
                 <li>VFEC_OuterShell</li>
-                <li MayRequire="CETeam.CombatExtended">Shield</li>
                 <li>GW_Shield</li>
             </layers>
         </apparel>

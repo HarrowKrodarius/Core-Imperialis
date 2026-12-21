@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- GW-057 Step 02.4: Combat Extended values moved out of 1.7/Defs/Bases/Shields.xml
+	     (they were written inline with MayRequire). Same values; loads only with CE. -->
+
+	<!-- GWShieldBase -->
+	<Operation Class="PatchOperationInsert">
+		<xpath>Defs/ThingDef[@Name="GWShieldBase"]/apparel/layers/li[text()="GW_Shield"]</xpath>
+		<order>Prepend</order>
+		<value>
+			<li>Shield</li>
+		</value>
+	</Operation>
+
+</Patch>

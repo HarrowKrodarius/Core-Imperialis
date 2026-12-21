@@ -286,18 +286,6 @@
         </modExtensions>
 	</ResearchProjectDef>
 
-	<ResearchProjectDef ParentName="GW_ImperiumTechBase" MayRequire="ceteam.combatextended">
-		<defName>GW_AdvancedBolterMunitions</defName>
-		<label>advanced bolter munitions</label>
-        <description>Allows for the production of advanced ammunition used by Imperial bolters.</description>
-		<prerequisites>
-			<li>GW_Bolters</li>
-			<li>PrecisionRifling</li>
-		</prerequisites>
-        <baseCost>2000</baseCost>
-		<researchViewX>1.00</researchViewX>
-		<researchViewY>3.90</researchViewY>
-	</ResearchProjectDef>
 
 	<ResearchProjectDef ParentName="GW_ImperiumTechBase">
 		<defName>GW_Autoguns</defName>

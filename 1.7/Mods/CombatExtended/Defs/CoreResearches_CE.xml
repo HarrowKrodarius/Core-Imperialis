@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- GW-057 Step 02.4: moved from 1.7/Defs/CoreResearches.xml (was MayRequire inline). Loads only with CE. -->
+
+	<ResearchProjectDef ParentName="GW_ImperiumTechBase">
+		<defName>GW_AdvancedBolterMunitions</defName>
+		<label>advanced bolter munitions</label>
+        <description>Allows for the production of advanced ammunition used by Imperial bolters.</description>
+		<prerequisites>
+			<li>GW_Bolters</li>
+			<li>PrecisionRifling</li>
+		</prerequisites>
+        <baseCost>2000</baseCost>
+		<researchViewX>1.00</researchViewX>
+		<researchViewY>3.90</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

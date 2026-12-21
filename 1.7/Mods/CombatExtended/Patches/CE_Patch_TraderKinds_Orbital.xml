@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- GW-057 Step 02.4: Combat Extended values moved out of 1.7/Defs/TraderKinds_Orbital.xml
+	     (they were written inline with MayRequire). Same values; loads only with CE. -->
+
+	<!-- HP_Orbital_RogueTrader -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="HP_Orbital_RogueTrader"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>HPAmmo</tradeTag>
+				<countRange>
+					<min>30</min>
+					<max>100</max>
+				</countRange>
+				<thingDefCountRange>
+					<min>3</min>
+					<max>10</max>
+				</thingDefCountRange>
+			</li>
+		</value>
+	</Operation>
+
+</Patch>

@@ -103,17 +103,6 @@
                     <max>10</max>
                 </thingDefCountRange>
             </li>
-            <li Class="StockGenerator_Tag" MayRequire="ceteam.combatextended">
-                <tradeTag>HPAmmo</tradeTag>
-                <countRange>
-                    <min>30</min>
-                    <max>100</max>
-                </countRange>
-                <thingDefCountRange>
-                    <min>3</min>
-                    <max>10</max>
-                </thingDefCountRange>
-            </li>
         </stockGenerators>
     </TraderKindDef>
 </Defs>
