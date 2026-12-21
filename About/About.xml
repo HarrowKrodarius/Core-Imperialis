@@ -3,10 +3,12 @@
 	<name>GrimWorld 40,000 - Core Imperialis [Unofficial Continuation]</name>
 	<author>Harrow Krodarius &amp; Original GrimWorld Team</author>
 	<packageId>Grimworld.Core</packageId>
+	<modVersion>1.0.0</modVersion>
 	<modIconPath IgnoreIfNoMatchingField="True">UI/CoreImperialisModIcon</modIconPath>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
+	<url>https://github.com/HarrowKrodarius/Core-Imperialis</url>
 	<loadBefore>
 		<li>HappyPurging.AgeofDarkness</li>
 		<li>Grimworld.AstraMilitarum</li>
