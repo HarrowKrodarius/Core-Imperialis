@@ -3,7 +3,7 @@
 Player-facing changes to Core Imperialis (GrimWorld Unofficial). Versions follow the
 [release standard](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/RELEASING.md).
 
-## 1.0.0 - not yet released
+## 1.0.0 - 2026-12-22
 
 First release of the unofficial continuation, for RimWorld 1.7. It continues the
 original GrimWorld Team's last 1.6 version.

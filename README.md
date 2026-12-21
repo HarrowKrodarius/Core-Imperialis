@@ -19,7 +19,7 @@ This project is an independently maintained unofficial continuation by Harrow Kr
 
 The current development priority is restoring, migrating and standardizing the existing GrimWorld collection.
 
-Core Imperialis is part of collection Phase 01. The initial collection-wide Steam Workshop release is planned for Phase 02, following restoration and acceptance of the existing content modules, excluding Undying Legions.
+Version 1.0.0 is part of the first Steam Workshop release of the collection (2026-12-22).
 
 ## Content
 
@@ -91,10 +91,12 @@ Do not enable the original and continuation distributions simultaneously when th
 
 The active RimWorld 1.7 Framework dependency points to the unofficial continuation repository. Historical dependency metadata is retained for reference.
 
-The first Workshop release of the collection is in preparation
-(Phase 02). Until it is announced here, there is no Workshop
-version of this continuation. See [CHANGELOG.md](CHANGELOG.md)
-for what is in version 1.0.0.
+Subscribe to [Core Imperialis on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860693770)
+and its required items, or get all modules from the
+[GrimWorld Unofficial collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3860700249).
+See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0.
+
+Questions and feedback are welcome on our [Discord server](https://discord.gg/us55kPb4YE).
 
 Back up your saves before replacing mods or updating game versions.
 
@@ -323,7 +325,7 @@ The source layout, build system, resource organization and dependency metadata h
 
 The standardized Core migration candidate has passed technical acceptance within the defined scope. Integration is tracked through the development and staging branch history.
 
-The initial public Workshop release will take place during collection Phase 02, following restoration of the remaining existing content modules within the approved release scope.
+Version 1.0.0 was released on the Steam Workshop on 2026-12-22 (collection Phase 02).
 
 Functioning legacy Framework systems will remain available until their scheduled modernization unless a demonstrated defect requires earlier work.
 
