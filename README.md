@@ -91,7 +91,10 @@ Do not enable the original and continuation distributions simultaneously when th
 
 The active RimWorld 1.7 Framework dependency points to the unofficial continuation repository. Historical dependency metadata is retained for reference.
 
-No continuation Steam Workshop ID has been assigned.
+The first Workshop release of the collection is in preparation
+(Phase 02). Until it is announced here, there is no Workshop
+version of this continuation. See [CHANGELOG.md](CHANGELOG.md)
+for what is in version 1.0.0.
 
 Back up your saves before replacing mods or updating game versions.
 
@@ -185,28 +188,12 @@ The standardized Core assembly candidate passed 39 of 39 automated runtime check
 
 ## Known limitations and deferred investigations
 
-The following areas retain documented limitations or deferred validation:
+- Saves made with the original 1.6 versions should load. Keep a backup before you switch.
+- These parts were not each tested in game: every Cogitator interruption, vehicles driving
+  through garage doors, natural completion of an indoctrination, and saving in the middle
+  of a parry.
 
-- Exceptional Cogitator transaction, hauling and lifecycle paths.
-- Garage passage and pathfinding with actual consuming vehicle modules.
-- Extended garage multi-map and exceptional rollback behavior.
-- Natural Indoctrination Chamber completion, transport cancellation and occupied destruction.
-- Optional WeaponSwitch ammunition retention, delayed switching and exceptional cache behavior.
-- Dedicated equipment/parry persistence and cooldown serialization.
-- Projectile reflection and exceptional secondary effects.
-- Module-specific Combat Extended compatibility gaps.
-- External weapon animation configuration ownership.
-- Historical version runtime compatibility.
-
-Deferred checks are not equivalent to passed tests.
-
-The standardized distribution preserves both managed assembly identities and dependency references. Decompiled IL is identical to the previously accepted distribution.
-
-All ten relocated resource files remain byte-identical. Direct playback of relocated weapon audio, the relocated Cogitator translations and Vanquisher ammunition textures with Vehicle Framework active were not individually exercised during the final startup test. These checks remain available for relevant consuming module validation.
-
-Previously accepted gameplay scenarios will not be repeated unless a relevant change or demonstrated regression requires them.
-
-Remaining legacy Framework modernization is scheduled after the initial collection-wide release unless a release-blocking defect is demonstrated.
+Report problems on the [issue page](https://github.com/HarrowKrodarius/Core-Imperialis/issues).
 
 ## Repository structure
 
@@ -238,6 +225,7 @@ Core-Imperialis/
 ├── WeaponTweakData/
 ├── LoadFolders.xml
 ├── BUILDING.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── NOTICE.md
 ├── README.md
