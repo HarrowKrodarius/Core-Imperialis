@@ -67,7 +67,10 @@
 	<Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
 		<defName>GW_Vehicle_StormBolter</defName>
 		<label>Storm bolter</label>
-		<description>Storm bolter is a versatile, twin-barreled rapid-fire weapon mounted on vehicles and troops, designed to deliver sustained fire against infantry and lightly armored targets.</description>
+		<description>Storm bolter is a versatile, twin-barreled rapid-fire weapon mounted on vehicles and troops, designed to deliver sustained fire against infantry and lightly armored targets.\n\n&lt;color=#bb8f04&gt;Ammunition:&lt;/color&gt; 0.998cal heavy bolter ammo</description>
+		<descriptionHyperlinks>
+			<ThingDef>GW_HeavyBolterNonCE</ThingDef>
+		</descriptionHyperlinks>
 		<turretType>Rotatable</turretType>
 		<shotSound>GW_Heavy_Bolt_Gun_Sound</shotSound>
 		<projectile>GW_Bullet_Bolter</projectile>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Combat Extended: turret ammunition text and links (GrimWorld Unofficial, GW-057 Step 02.8).
+
+	Every vehicle turret description ends with an Ammunition line and a link to its ammo; Vehicle Framework
+	shows them in the vehicle's info card for each turret the vehicle has, upgrades included. Under
+	Combat Extended the turrets use CE ammo sets instead of the GrimWorld NonCE ammo (which CE removes),
+	so this file swaps the line and the link to the CE ammo set each turret uses.
+
+	Loaded only with Vehicle Framework (loadFolders: 1.7/Mods/Vehicles) and applied only with Combat Extended.
+-->
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Combat Extended</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+
+				<!--===== GW_Vehicle_StormBolter =====-->
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/Vehicles.VehicleTurretDef[defName="GW_Vehicle_StormBolter"]/description</xpath>
+					<value>
+						<description>Storm bolter is a versatile, twin-barreled rapid-fire weapon mounted on vehicles and troops, designed to deliver sustained fire against infantry and lightly armored targets.\n\n&lt;color=#bb8f04&gt;Ammunition:&lt;/color&gt; .75 cal bolter shells</description>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/Vehicles.VehicleTurretDef[defName="GW_Vehicle_StormBolter"]/descriptionHyperlinks</xpath>
+					<value>
+						<descriptionHyperlinks>
+							<CombatExtended.AmmoSetDef>AmmoSet_Bolter75</CombatExtended.AmmoSetDef>
+						</descriptionHyperlinks>
+					</value>
+				</li>
+
+			</operations>
+		</match>
+	</Operation>
+</Patch>
