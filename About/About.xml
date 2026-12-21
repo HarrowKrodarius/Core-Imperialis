@@ -1,71 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>GrimWorld 40,000 - Core Imperialis [Unofficial Continuation]</name>
-	<author>Harrow Krodarius &amp; Original GrimWorld Team</author>
-	<packageId>Grimworld.Core</packageId>
-	<modVersion>1.0.0</modVersion>
-	<modIconPath IgnoreIfNoMatchingField="True">UI/CoreImperialisModIcon</modIconPath>
-	<supportedVersions>
-		<li>1.7</li>
-	</supportedVersions>
-	<url>https://github.com/HarrowKrodarius/Core-Imperialis</url>
-	<loadBefore>
-		<li>HappyPurging.AgeofDarkness</li>
-		<li>Grimworld.AstraMilitarum</li>
-	</loadBefore>
-
-	<loadAfter>
-		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
-		<li>ceteam.combatextended</li>
-		<li>SmashPhil.VehicleFramework</li>
-		<li>Grimworld.Framework</li>
-		<li>Keshash.LayeredWallDestruction</li>
-	</loadAfter>
-	<modDependenciesByVersion>
-		<v1.5>
-			<li>
-				<packageId>Grimworld.Framework</packageId>
-				<displayName>GrimWorld 40,000 - Framework</displayName>
-				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=3119805903</steamWorkshopUrl>
-				<downloadUrl>https://github.com/GrimWorld-40-000/GrimWorld-Framework</downloadUrl>
-			</li>
-			<li>
-				<packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
-				<displayName>Vanilla Expanded Framework</displayName>
-				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl>
-				<downloadUrl>https://github.com/Vanilla-Expanded/VanillaExpandedFramework</downloadUrl>
-			</li>
-		</v1.5>
-		<v1.6>
-			<li>
-				<packageId>Grimworld.Framework</packageId>
-				<displayName>GrimWorld 40,000 - Framework</displayName>
-				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=3119805903</steamWorkshopUrl>
-				<downloadUrl>https://github.com/GrimWorld-40-000/GrimWorld-Framework</downloadUrl>
-			</li>
-			<li>
-				<packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
-				<displayName>Vanilla Expanded Framework</displayName>
-				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl>
-				<downloadUrl>https://github.com/Vanilla-Expanded/VanillaExpandedFramework</downloadUrl>
-			</li>
-		</v1.6>
-		<v1.7>
-			<li>
-				<packageId>Grimworld.Framework</packageId>
-				<displayName>GrimWorld 40,000 - Framework [Unofficial Continuation]</displayName>
-				<downloadUrl>https://github.com/HarrowKrodarius/GrimWorld-Framework</downloadUrl>
-			</li>
-			<li>
-				<packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
-				<displayName>Vanilla Expanded Framework</displayName>
-				<steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl>
-				<downloadUrl>https://github.com/Vanilla-Expanded/VanillaExpandedFramework</downloadUrl>
-			</li>
-		</v1.7>
-	</modDependenciesByVersion>
-
-	<description>
+  <name>GrimWorld 40,000 - Core Imperialis [Unofficial Continuation]</name>
+  <author>Harrow Krodarius &amp; Original GrimWorld Team</author>
+  <packageId>Grimworld.Core</packageId>
+  <modVersion>1.0.0</modVersion>
+  <modIconPath IgnoreIfNoMatchingField="True">UI/CoreImperialisModIcon</modIconPath>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <url>https://github.com/HarrowKrodarius/Core-Imperialis</url>
+  <modDependencies>
+    <li>
+      <packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
+      <displayName>Vanilla Expanded Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2023507013</steamWorkshopUrl>
+      <downloadUrl>https://github.com/Vanilla-Expanded/VanillaExpandedFramework</downloadUrl>
+    </li>
+    <li>
+      <packageId>Grimworld.Framework</packageId>
+      <displayName>GrimWorld 40,000 - Framework [Unofficial Continuation]</displayName>
+      <downloadUrl>https://github.com/HarrowKrodarius/GrimWorld-Framework</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadBefore>
+    <li>HappyPurging.AgeofDarkness</li>
+    <li>Grimworld.AstraMilitarum</li>
+  </loadBefore>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>Grimworld.Framework</li>
+    <li>SmashPhil.VehicleFramework</li>
+    <li>ceteam.combatextended</li>
+    <li>Keshash.LayeredWallDestruction</li>
+  </loadAfter>
+  <description>
 Core Imperialis provides the shared Imperial content foundation of the GrimWorld 40,000 mod collection.
 
 This unofficial continuation restores and maintains the original GrimWorld content for RimWorld 1.7.
@@ -84,5 +53,5 @@ GrimWorld Framework and Vanilla Expanded Framework are required. Vehicle Framewo
 Faction-specific content is provided by the respective GrimWorld modules.
 
 Maintained by Harrow Krodarius, with full credit to the original GrimWorld Team and its contributors.
-	</description>
+  </description>
 </ModMetaData>
