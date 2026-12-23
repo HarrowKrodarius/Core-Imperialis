@@ -2,13 +2,9 @@
 
 ## Current objective
 
-Complete the restoration, migration and repository standardization of Core Imperialis for RimWorld 1.7.
+The restoration of Core Imperialis for RimWorld 1.7 (Phase 01) is complete. Version 1.0.0 was released on 2026-12-22: [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3860693770), part of the [GrimWorld Unofficial collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3860700249).
 
-Core Imperialis is part of Phase 01 of the [collection-wide roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/ROADMAP.md).
-
-The initial public Steam Workshop release is scheduled for collection Phase 02, following restoration and acceptance of the existing GrimWorld content modules, excluding Undying Legions.
-
-Core Imperialis is the current development priority.
+Current work is maintenance and bug fixes. The order of new work across the collection is in the [collection-wide roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/main/ROADMAP.md#current-order-of-work).
 
 ## Development workflow
 
@@ -288,11 +284,11 @@ Native optional Combat Extended support may be introduced in the future without 
 
 ### Phase 01 - Existing collection restoration
 
-Current phase.
+Status: Complete.
 
-Restore, migrate and standardize the existing GrimWorld collection, excluding Undying Legions.
+The existing GrimWorld collection was restored, migrated and standardized. The original Undying Legions module was not restored.
 
-Scope includes:
+Scope included:
 
 - RimWorld 1.7 compatibility.
 - Maintained source migration.
@@ -303,13 +299,11 @@ Scope includes:
 - Targeted runtime validation.
 - Contributor attribution and documentation.
 
-Complete Core Imperialis before proceeding to the remaining existing content modules.
-
 ### Phase 02 - Initial Steam Workshop release
 
-Prepare and publish the restored collection after technical acceptance and applicable permissions have been established.
+Status: Complete; version 1.0.0 of all ten modules was released on 2026-12-22.
 
-Release requirements include:
+Release requirements included:
 
 - Accepted module distributions.
 - Appropriate dependency declarations.
@@ -321,23 +315,23 @@ Release requirements include:
 
 Do not publish to the original Workshop items.
 
-No public Workshop release is assumed before this phase.
-
 ### Phase 03 - Legacy modernization and technical debt
 
 Modernize remaining functioning legacy components and address deferred technical debt.
 
 Prioritize demonstrated defects, maintainability and appropriate regression coverage.
 
-### Phase 04 - Foundational Genetics Framework
+### Phase 04 - Genetics and Constructs Framework
 
-Develop a separate foundational Genetics Framework.
+Develop a separate Genetics and Constructs Framework. Its first version is built together with the Necrons (Phase 05).
 
 Generic genetic systems belong in the dedicated framework, while shared Imperial genes and implants belong in Core and faction-specific content belongs in its respective module.
 
-### Phase 05 - Undying Legions restoration
+### Phase 05 - Necrons, built from scratch
 
-Restore Undying Legions, subject to applicable permissions and the availability of the required foundational systems.
+Build a new Necron faction from scratch, with its own faction core (Core-Necrodermis). The earlier plan to restore the original Undying Legions module was dropped on 2026-12-23, and none of its content is used. See the [Necron roadmap](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/main/NECRONS.md).
+
+The Necrons do not use Core Imperialis, which stays Imperium-only.
 
 ### Phase 06 - Advanced genetic updates
 
